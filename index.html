@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIRE — Footwear as Craft. Luxury Sneakers &amp; Shoes.</title>
+  <meta name="description" content="NOIRE is a luxury footwear atelier crafting premium sneakers, running, basketball and lifestyle shoes. Discover the Best Sellers, shop the Featured Collection, and experience footwear as craft." />
+  <meta name="keywords" content="luxury shoes, premium sneakers, NOIRE, designer footwear, running shoes, basketball shoes, lifestyle sneakers" />
+  <meta name="author" content="NOIRE Atelier" />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="NOIRE — Footwear as Craft" />
+  <meta property="og:description" content="Luxury sneakers and shoes, engineered like heirlooms." />
+  <meta property="og:type" content="website" />
+
+  <!-- Preconnects for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+
+  <!-- Google Fonts: Bodoni Moda (display), Inter (body/UI), JetBrains Mono (spec/labels) -->
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;0,6..96,800;0,6..96,900;1,6..96,400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ LOADING SCREEN ============ -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-mark">NOIRE</div>
+      <div class="loader-bar-track"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
+      <div class="loader-sub">ATELIER DE CHAUSSURES — EST. 2012</div>
+    </div>
+  </div>
+
+  <!-- ============ CURSOR (desktop only, decorative) ============ -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ============ SCROLL PROGRESS BAR ============ -->
+  <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-label="Page scroll progress"></div>
+
+  <!-- ============ TOAST CONTAINER ============ -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ============ SKIP LINK (Accessibility) ============ -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ============ HEADER / NAVBAR ============ -->
+  <header class="header" id="header">
+    <nav class="navbar" aria-label="Primary">
+      <a href="#home" class="logo" aria-label="NOIRE — Home">
+        <span class="logo-mark">N</span>
+        <span class="logo-text">NOIRE</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#collection" class="nav-link">Collection</a></li>
+        <li><a href="#categories" class="nav-link">Categories</a></li>
+        <li><a href="#bestsellers" class="nav-link">Best Sellers</a></li>
+        <li><a href="#about" class="nav-link">Atelier</a></li>
+        <li><a href="#reviews" class="nav-link">Reviews</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Open search" aria-expanded="false" aria-controls="searchPanel">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button class="icon-btn" id="wishlistToggle" aria-label="Open wishlist" aria-controls="wishlistDrawer">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge" id="wishlistCount">0</span>
+        </button>
+        <button class="icon-btn" id="cartToggle" aria-label="Open shopping cart" aria-controls="cartDrawer">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Search Panel -->
+    <div class="search-panel" id="searchPanel" role="search">
+      <div class="search-panel-inner">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search the atelier — try 'Running' or 'Onyx'" aria-label="Search products" autocomplete="off" />
+        <button class="icon-btn" id="searchClose" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-gradient"></div>
+        <div class="hero-grain"></div>
+        <div class="hero-glow glow-1"></div>
+        <div class="hero-glow glow-2"></div>
+        <svg class="hero-lines" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="150" x2="1440" y2="150" stroke="rgba(201,166,104,0.08)" stroke-width="1"/>
+          <line x1="0" y1="450" x2="1440" y2="450" stroke="rgba(201,166,104,0.08)" stroke-width="1"/>
+          <line x1="0" y1="750" x2="1440" y2="750" stroke="rgba(201,166,104,0.08)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="hero-rail" aria-hidden="true">
+        <span>NO. 001</span>
+        <span class="rail-divider"></span>
+        <span>THE OBSIDIAN LINE</span>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow" data-reveal>Handcrafted Since 2012 — Limited Runs Only</p>
+        <h1 class="hero-title" data-reveal>
+          <span class="hero-title-line">Footwear,</span>
+          <span class="hero-title-line hero-title-italic">Engineered</span>
+          <span class="hero-title-line">Like Heirlooms.</span>
+        </h1>
+        <p class="hero-desc" data-reveal>
+          Every pair begins as a sketch on our Milan worktable and ends on your feet —
+          full-grain leather, hand-finished bronze eyelets, soles built to outlive trend cycles.
+        </p>
+        <div class="hero-actions" data-reveal>
+          <a href="#bestsellers" class="btn btn-primary">
+            <span>Shop Best Sellers</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#collection" class="btn btn-ghost">
+            <i class="fa-solid fa-play"></i>
+            <span>View the Collection</span>
+          </a>
+        </div>
+
+        <div class="hero-stats" data-reveal>
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-count="48">0</span><span class="hero-stat-suffix">K+</span>
+            <span class="hero-stat-label">Pairs Shipped</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-count="129">0</span>
+            <span class="hero-stat-label">Countries Reached</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-count="4">0</span><span class="hero-stat-suffix">.9</span>
+            <span class="hero-stat-label">Average Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image-wrap" data-reveal>
+        <div class="hero-image-glow"></div>
+        <img
+          src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1200&auto=format&fit=crop"
+          alt="NOIRE Obsidian sneaker, matte black leather with bronze eyelets, studio lit"
+          class="hero-image"
+          loading="eager"
+          width="900" height="900"
+        />
+        <div class="hero-tag hero-tag-1">
+          <span class="tag-label">SKU</span>
+          <span class="tag-value">NR-OBS-001</span>
+        </div>
+        <div class="hero-tag hero-tag-2">
+          <span class="tag-label">Full-Grain Leather</span>
+          <span class="tag-value">Hand-Finished</span>
+        </div>
+      </div>
+
+      <a href="#collection" class="scroll-cue" aria-label="Scroll to collection">
+        <span>Scroll</span>
+        <span class="scroll-cue-line"></span>
+      </a>
+    </section>
+
+    <!-- ============ MARQUEE STRIP ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>FULL-GRAIN LEATHER</span><span class="dot">●</span>
+        <span>HAND-FINISHED BRONZE HARDWARE</span><span class="dot">●</span>
+        <span>LIMITED RUNS OF 300</span><span class="dot">●</span>
+        <span>FREE WORLDWIDE SHIPPING</span><span class="dot">●</span>
+        <span>LIFETIME RESOLE PROGRAM</span><span class="dot">●</span>
+        <span>FULL-GRAIN LEATHER</span><span class="dot">●</span>
+        <span>HAND-FINISHED BRONZE HARDWARE</span><span class="dot">●</span>
+        <span>LIMITED RUNS OF 300</span><span class="dot">●</span>
+        <span>FREE WORLDWIDE SHIPPING</span><span class="dot">●</span>
+        <span>LIFETIME RESOLE PROGRAM</span><span class="dot">●</span>
+      </div>
+    </div>
+
+    <!-- ============ FEATURED COLLECTION ============ -->
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-index">INDEX / 01</div>
+          <h2 class="section-title">Featured Collection</h2>
+          <p class="section-desc">Four silhouettes. One philosophy — nothing leaves the workbench until it earns its name.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card feature-card-lg" data-reveal>
+            <div class="feature-media">
+              <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=1000&auto=format&fit=crop" alt="Onyx Runner sneaker in matte black with white sole" loading="lazy" width="700" height="500" />
+            </div>
+            <div class="feature-body">
+              <span class="feature-label">Signature Drop</span>
+              <h3>The Onyx Runner</h3>
+              <p>Engineered mesh upper, carbon-plate midsole. Built for the mile that matters.</p>
+              <a href="#bestsellers" class="feature-link">Discover <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="feature-media">
+              <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=800&auto=format&fit=crop" alt="Ivory Court basketball shoe, high-top silhouette" loading="lazy" width="500" height="500" />
+            </div>
+            <div class="feature-body">
+              <span class="feature-label">Court Series</span>
+              <h3>Ivory Court</h3>
+              <p>High-top stability with a featherweight cage.</p>
+            </div>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="feature-media">
+              <img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?q=80&w=800&auto=format&fit=crop" alt="Bronze Suede lifestyle sneaker" loading="lazy" width="500" height="500" />
+            </div>
+            <div class="feature-body">
+              <span class="feature-label">Lifestyle</span>
+              <h3>Bronze Suede</h3>
+              <p>Off-duty suede, on-duty comfort.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CATEGORIES ============ -->
+    <section class="section section-alt" id="categories">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-index">INDEX / 02</div>
+          <h2 class="section-title">Shop by Category</h2>
+          <p class="section-desc">Five disciplines, one standard of craft.</p>
+        </div>
+
+        <div class="category-grid">
+          <button class="category-card" data-filter="running" data-reveal>
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600&auto=format&fit=crop" alt="Running shoes category" loading="lazy" width="400" height="500" />
+            <div class="category-overlay">
+              <span class="category-name">Running</span>
+              <span class="category-count">12 Styles</span>
+            </div>
+          </button>
+          <button class="category-card" data-filter="basketball" data-reveal>
+            <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=600&auto=format&fit=crop" alt="Basketball shoes category" loading="lazy" width="400" height="500" />
+            <div class="category-overlay">
+              <span class="category-name">Basketball</span>
+              <span class="category-count">8 Styles</span>
+            </div>
+          </button>
+          <button class="category-card" data-filter="casual" data-reveal>
+            <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?q=80&w=600&auto=format&fit=crop" alt="Casual shoes category" loading="lazy" width="400" height="500" />
+            <div class="category-overlay">
+              <span class="category-name">Casual</span>
+              <span class="category-count">15 Styles</span>
+            </div>
+          </button>
+          <button class="category-card" data-filter="lifestyle" data-reveal>
+            <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?q=80&w=600&auto=format&fit=crop" alt="Lifestyle shoes category" loading="lazy" width="400" height="500" />
+            <div class="category-overlay">
+              <span class="category-name">Lifestyle</span>
+              <span class="category-count">10 Styles</span>
+            </div>
+          </button>
+          <button class="category-card" data-filter="sneakers" data-reveal>
+            <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=600&auto=format&fit=crop" alt="Sneakers category" loading="lazy" width="400" height="500" />
+            <div class="category-overlay">
+              <span class="category-name">Sneakers</span>
+              <span class="category-count">20 Styles</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BEST SELLERS ============ -->
+    <section class="section" id="bestsellers">
+      <div class="container">
+        <div class="section-head section-head-row" data-reveal>
+          <div>
+            <div class="section-index">INDEX / 03</div>
+            <h2 class="section-title">Best Sellers</h2>
+            <p class="section-desc">Ranked by re-order rate, not by ad spend.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter products by category">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" data-filter="running" role="tab" aria-selected="false">Running</button>
+            <button class="filter-btn" data-filter="basketball" role="tab" aria-selected="false">Basketball</button>
+            <button class="filter-btn" data-filter="casual" role="tab" aria-selected="false">Casual</button>
+            <button class="filter-btn" data-filter="lifestyle" role="tab" aria-selected="false">Lifestyle</button>
+            <button class="filter-btn" data-filter="sneakers" role="tab" aria-selected="false">Sneakers</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Product cards injected by JavaScript from PRODUCTS array -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT BRAND ============ -->
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-media" data-reveal>
+          <img src="https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?q=80&w=900&auto=format&fit=crop" alt="Craftsman hand-stitching a leather shoe in the NOIRE atelier" loading="lazy" width="600" height="700" />
+          <div class="about-media-tag">
+            <span class="tag-value">EST. 2012</span>
+            <span class="tag-label">Milan Workshop</span>
+          </div>
+        </div>
+        <div class="about-content" data-reveal>
+          <div class="section-index">INDEX / 04</div>
+          <h2 class="section-title">The Atelier</h2>
+          <p class="about-lede">
+            NOIRE began on a single workbench in Milan with one belief:
+            performance footwear didn't have to look disposable.
+          </p>
+          <p class="about-body">
+            Fourteen years later, every last is still shaped by hand, every hide still
+            selected by a master tanner we've worked with since day one. We cap our runs
+            at 300 pairs per style — not for scarcity marketing, but because that's what
+            our workshop can finish without cutting a single corner.
+          </p>
+          <div class="about-signatures">
+            <div class="about-sig">
+              <span class="about-sig-num">01</span>
+              <div>
+                <h4>Full-Grain Leather</h4>
+                <p>Sourced from a single Tuscan tannery, aged 21 days.</p>
+              </div>
+            </div>
+            <div class="about-sig">
+              <span class="about-sig-num">02</span>
+              <div>
+                <h4>Bronze Hardware</h4>
+                <p>Solid, hand-finished eyelets — never plated.</p>
+              </div>
+            </div>
+            <div class="about-sig">
+              <span class="about-sig-num">03</span>
+              <div>
+                <h4>Lifetime Resole</h4>
+                <p>Send it back, we rebuild the sole. Forever.</p>
+              </div>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-primary">
+            <span>Visit the Workshop</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY CHOOSE US ============ -->
+    <section class="section section-alt" id="why-us">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-index">INDEX / 05</div>
+          <h2 class="section-title">Why Choose NOIRE</h2>
+          <p class="section-desc">Four commitments we don't compromise on, ever.</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card" data-reveal>
+            <div class="why-icon"><i class="fa-solid fa-hand-sparkles"></i></div>
+            <h3>Hand-Finished</h3>
+            <p>Every seam checked by a human eye — 38 quality checkpoints per pair.</p>
+          </div>
+          <div class="why-card" data-reveal>
+            <div class="why-icon"><i class="fa-solid fa-leaf"></i></div>
+            <h3>Responsibly Sourced</h3>
+            <p>Vegetable-tanned leather, carbon-neutral shipping since 2021.</p>
+          </div>
+          <div class="why-card" data-reveal>
+            <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>2-Year Warranty</h3>
+            <p>Sole separation, stitching failure — we cover it, no fine print.</p>
+          </div>
+          <div class="why-card" data-reveal>
+            <div class="why-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <h3>Free Global Shipping</h3>
+            <p>Insured, tracked, and packed in a reusable dust bag.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATISTICS COUNTER ============ -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-block" data-reveal>
+            <span class="stat-num" data-count="14">0</span><span class="stat-suffix">yrs</span>
+            <p>In Business</p>
+          </div>
+          <div class="stat-block" data-reveal>
+            <span class="stat-num" data-count="48000">0</span><span class="stat-suffix">+</span>
+            <p>Pairs Shipped</p>
+          </div>
+          <div class="stat-block" data-reveal>
+            <span class="stat-num" data-count="129">0</span>
+            <p>Countries Reached</p>
+          </div>
+          <div class="stat-block" data-reveal>
+            <span class="stat-num" data-count="98">0</span><span class="stat-suffix">%</span>
+            <p>Would Buy Again</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIDEO SECTION ============ -->
+    <section class="video-section" id="video">
+      <div class="video-bg">
+        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1600&auto=format&fit=crop" alt="Behind the scenes at the NOIRE workshop" loading="lazy" width="1600" height="900" />
+        <div class="video-overlay"></div>
+      </div>
+      <div class="video-content" data-reveal>
+        <div class="section-index">INDEX / 06</div>
+        <h2 class="section-title">Inside the Workshop</h2>
+        <p>Three minutes, one leather cutting table, zero shortcuts.</p>
+        <button class="play-btn" id="playVideoBtn" aria-label="Play workshop video">
+          <i class="fa-solid fa-play"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ CUSTOMER REVIEWS ============ -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-index">INDEX / 07</div>
+          <h2 class="section-title">Customer Reviews</h2>
+          <p class="section-desc">4.9 out of 5, across 6,200+ verified purchases.</p>
+        </div>
+
+        <div class="testimonial-slider" data-reveal>
+          <div class="testimonial-track" id="testimonialTrack">
+            <div class="testimonial-card active">
+              <div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="testimonial-quote">"I've bought eleven pairs of 'luxury' sneakers in my life. NOIRE is the first one I've resoled instead of replaced. That says everything."</p>
+              <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=150&auto=format&fit=crop" alt="Portrait of Daniel R." loading="lazy" width="56" height="56" />
+                <div>
+                  <h5>Daniel R.</h5>
+                  <span>Verified Buyer — Onyx Runner</span>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="testimonial-quote">"The bronze eyelets alone are worth the price. But then you actually wear them for a year and realize the sole hasn't budged."</p>
+              <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop" alt="Portrait of Amara K." loading="lazy" width="56" height="56" />
+                <div>
+                  <h5>Amara K.</h5>
+                  <span>Verified Buyer — Bronze Suede</span>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <p class="testimonial-quote">"Shipping to Singapore in 4 days, packed like a watch. My Ivory Court pair gets more compliments than my car."</p>
+              <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop" alt="Portrait of Marcus T." loading="lazy" width="56" height="56" />
+                <div>
+                  <h5>Marcus T.</h5>
+                  <span>Verified Buyer — Ivory Court</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-dots" id="testimonialDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ACCORDION ============ -->
+    <section class="section section-alt" id="faq">
+      <div class="container container-narrow">
+        <div class="section-head" data-reveal>
+          <div class="section-index">INDEX / 08</div>
+          <h2 class="section-title">Frequently Asked</h2>
+        </div>
+
+        <div class="accordion" data-reveal>
+          <div class="accordion-item active">
+            <button class="accordion-header" aria-expanded="true">
+              <span>How long does a pair take to make?</span>
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="accordion-body">
+              <p>Each pair is hand-lasted over roughly 9 days. In-stock sizes ship within 48 hours; made-to-order sizes ship in 2–3 weeks.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span>What is the Lifetime Resole Program?</span>
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="accordion-body">
+              <p>Send any NOIRE pair back at any point in its life and we'll rebuild the outsole at cost of materials only — free for the first resole.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span>Do you ship internationally?</span>
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="accordion-body">
+              <p>Yes — free, insured, tracked shipping to 129 countries. Duties are calculated and shown at checkout, never as a surprise.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span>What's your return policy?</span>
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="accordion-body">
+              <p>60-day returns on unworn pairs, prepaid label included. Worn but unhappy? Talk to us — we handle it case by case.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span>How do I find my true size?</span>
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="accordion-body">
+              <p>Our lasts run true-to-size for most silhouettes; the Ivory Court runs half a size small. Full size guide is linked at checkout.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="newsletter">
+      <div class="container">
+        <div class="newsletter-inner" data-reveal>
+          <div class="newsletter-text">
+            <div class="section-index">INDEX / 09</div>
+            <h2 class="section-title">Join the Waitlist</h2>
+            <p>First access to limited runs, workshop notes, and nothing else. One email a month, max.</p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <div class="form-group">
+              <input type="email" id="newsletterEmail" placeholder="your@email.com" required aria-label="Email address" autocomplete="email" />
+              <button type="submit" class="btn btn-primary">
+                <span>Subscribe</span>
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+            <span class="form-error" id="newsletterError" role="alert"></span>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INSTAGRAM GALLERY ============ -->
+    <section class="section instagram-section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-index">INDEX / 10</div>
+          <h2 class="section-title">@noire.atelier</h2>
+          <p class="section-desc">Tag us — we repost the best of the street.</p>
+        </div>
+        <div class="instagram-grid">
+          <a href="#" class="insta-item" data-reveal aria-label="View post on Instagram">
+            <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?q=80&w=500&auto=format&fit=crop" alt="Sneaker lifestyle photo shared by customer" loading="lazy" width="400" height="400" />
+            <span class="insta-overlay"><i class="fa-brands fa-instagram"></i></span>
+          </a>
+          <a href="#" class="insta-item" data-reveal aria-label="View post on Instagram">
+            <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=500&auto=format&fit=crop" alt="Sneaker lifestyle photo shared by customer" loading="lazy" width="400" height="400" />
+            <span class="insta-overlay"><i class="fa-brands fa-instagram"></i></span>
+          </a>
+          <a href="#" class="insta-item" data-reveal aria-label="View post on Instagram">
+            <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?q=80&w=500&auto=format&fit=crop" alt="Sneaker lifestyle photo shared by customer" loading="lazy" width="400" height="400" />
+            <span class="insta-overlay"><i class="fa-brands fa-instagram"></i></span>
+          </a>
+          <a href="#" class="insta-item" data-reveal aria-label="View post on Instagram">
+            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=500&auto=format&fit=crop" alt="Sneaker lifestyle photo shared by customer" loading="lazy" width="400" height="400" />
+            <span class="insta-overlay"><i class="fa-brands fa-instagram"></i></span>
+          </a>
+          <a href="#" class="insta-item" data-reveal aria-label="View post on Instagram">
+            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=500&auto=format&fit=crop" alt="Sneaker lifestyle photo shared by customer" loading="lazy" width="400" height="400" />
+            <span class="insta-overlay"><i class="fa-brands fa-instagram"></i></span>
+          </a>
+          <a href="#" class="insta-item" data-reveal aria-label="View post on Instagram">
+            <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=500&auto=format&fit=crop" alt="Sneaker lifestyle photo shared by customer" loading="lazy" width="400" height="400" />
+            <span class="insta-overlay"><i class="fa-brands fa-instagram"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT SECTION ============ -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info" data-reveal>
+          <div class="section-index">INDEX / 11</div>
+          <h2 class="section-title">Visit or Write to Us</h2>
+          <p class="section-desc">Our concierge team replies within one business day.</p>
+
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-location-dot"></i><span>Via Monte Napoleone 12, 20121 Milan, Italy</span></li>
+            <li><i class="fa-solid fa-envelope"></i><span>concierge@noire-atelier.com</span></li>
+            <li><i class="fa-solid fa-phone"></i><span>+39 02 8901 4477</span></li>
+            <li><i class="fa-solid fa-clock"></i><span>Mon–Sat, 10:00–19:00 CET</span></li>
+          </ul>
+
+          <div class="social-row">
+            <a href="#" class="social-icon" aria-label="NOIRE on Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="NOIRE on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="NOIRE on Twitter / X"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="NOIRE on Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+            <a href="#" class="social-icon" aria-label="NOIRE on YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate data-reveal>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="contactName">Name</label>
+              <input type="text" id="contactName" name="name" required />
+              <span class="form-error" data-error-for="contactName"></span>
+            </div>
+            <div class="form-field">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" name="email" required />
+              <span class="form-error" data-error-for="contactEmail"></span>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="contactSubject">Subject</label>
+            <input type="text" id="contactSubject" name="subject" required />
+            <span class="form-error" data-error-for="contactSubject"></span>
+          </div>
+          <div class="form-field">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" rows="5" required></textarea>
+            <span class="form-error" data-error-for="contactMessage"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            <span>Send Message</span>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Google Map Placeholder -->
+      <div class="map-wrap" data-reveal>
+        <div class="map-placeholder">
+          <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1600&auto=format&fit=crop" alt="Map placeholder showing NOIRE Milan workshop location" loading="lazy" width="1600" height="500" />
+          <div class="map-pin"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="map-overlay-label">Via Monte Napoleone 12, Milan</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span class="logo-mark">N</span>
+          <span class="logo-text">NOIRE</span>
+        </a>
+        <p>Footwear as craft. Handmade in Milan since 2012.</p>
+        <div class="social-row">
+          <a href="#" class="social-icon" aria-label="NOIRE on Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-icon" aria-label="NOIRE on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-icon" aria-label="NOIRE on Twitter / X"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-icon" aria-label="NOIRE on Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#bestsellers">Best Sellers</a></li>
+          <li><a href="#collection">New Arrivals</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#" data-open-wishlist>Wishlist</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">The Atelier</a></li>
+          <li><a href="#why-us">Why NOIRE</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#faq">Shipping &amp; Returns</a></li>
+          <li><a href="#faq">Size Guide</a></li>
+          <li><a href="#contact">Concierge</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-newsletter">
+        <h4>Stay Informed</h4>
+        <p>Subscribe for limited-run alerts.</p>
+        <form id="footerNewsletterForm" novalidate>
+          <input type="email" placeholder="your@email.com" required aria-label="Email address" />
+          <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="year"></span> NOIRE Atelier. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ BACK TO TOP ============ -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> Your Bag <span id="cartDrawerCount">(0)</span></h3>
+      <button class="icon-btn" id="cartClose" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body" id="cartItems">
+      <!-- Cart items injected by JS -->
+      <div class="drawer-empty" id="cartEmpty">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <p>Your bag is empty.</p>
+        <a href="#bestsellers" class="btn btn-ghost">Start Shopping</a>
+      </div>
+    </div>
+    <div class="drawer-footer" id="cartFooter">
+      <div class="drawer-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+      <div class="drawer-row"><span>Shipping</span><span class="free-tag">Free</span></div>
+      <div class="drawer-row drawer-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">
+        <span>Checkout</span>
+        <i class="fa-solid fa-lock"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============ WISHLIST DRAWER ============ -->
+  <aside class="drawer wishlist-drawer" id="wishlistDrawer" aria-label="Wishlist" aria-hidden="true">
+    <div class="drawer-header">
+      <h3><i class="fa-solid fa-heart"></i> Wishlist <span id="wishlistDrawerCount">(0)</span></h3>
+      <button class="icon-btn" id="wishlistClose" aria-label="Close wishlist"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body" id="wishlistItems">
+      <div class="drawer-empty" id="wishlistEmpty">
+        <i class="fa-regular fa-heart"></i>
+        <p>Your wishlist is empty.</p>
+        <a href="#bestsellers" class="btn btn-ghost">Browse Products</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ PRODUCT DETAIL MODAL ============ -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <div class="modal product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <button class="modal-close" id="modalClose" aria-label="Close product details"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-grid" id="modalContent">
+      <!-- Product detail injected by JS -->
+    </div>
+  </div>
+
+  <!-- ============ VIDEO MODAL ============ -->
+  <div class="modal-overlay" id="videoModalOverlay"></div>
+  <div class="modal video-modal" id="videoModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="modal-close" id="videoModalClose" aria-label="Close video"><i class="fa-solid fa-xmark"></i></button>
+    <div class="video-modal-content">
+      <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=1200&auto=format&fit=crop" alt="Workshop video placeholder — leather cutting bench" width="1200" height="675" />
+      <div class="video-modal-caption">
+        <i class="fa-solid fa-circle-info"></i>
+        Video placeholder — replace with your production reel.
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
